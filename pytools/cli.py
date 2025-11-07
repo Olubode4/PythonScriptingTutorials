@@ -14,20 +14,20 @@ def csv_clean(
     src: str,
     dst: str,
     drop_empty: bool = True,
-):
+) -> None:
     """Normalize headers, optionally drop empty rows."""
     clean_csv(src, dst, drop_empty=drop_empty)
 
 
 @app.command()
-def hash_file(path: str, algo: str = "sha256"):
+def hash_file(path: str, algo: str = "sha256") -> None:
     """Hash a file or all files in a directory."""
     digest = hash_path(path, algo=algo)
     typer.echo(digest)
 
 
 @app.command()
-def replace(root: str, needle: str, repl: str, ext: str = ".txt"):
+def replace(root: str, needle: str, repl: str, ext: str = ".txt") -> None:
     """Find/replace recursively under root for files with given extension."""
     n = find_and_replace(root, needle, repl, ext)
     typer.echo(f"Updated {n} file(s).")
