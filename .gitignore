@@ -1,0 +1,15 @@
+*DS_Store
+__pycache__
+*/__pycache__/*
+*.pyc
+**/gunicorn.pid
+*.swp
+.idea
+*.iml
+.vscode
+.env
+.coverag
+.mypy_cache
+.pytest_cache
+.ruff_cache
+pytools.egg-infoe

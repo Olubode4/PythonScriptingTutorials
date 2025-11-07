@@ -1,0 +1,36 @@
+from __future__ import annotations
+import typer
+from .csv_clean import clean_csv
+from .hash_file import hash_path
+from .find_replace import find_and_replace
+
+
+app = typer.Typer(help="Tiny, typed utilities")
+
+
+@app.command()
+def csv_clean(
+    src: str,
+    dst: str,
+    drop_empty: bool = True,
+):
+    """Normalize headers, optionally drop empty rows."""
+    clean_csv(src, dst, drop_empty=drop_empty)
+
+
+@app.command()
+def hash_file(path: str, algo: str = "sha256"):
+    """Hash a file or all files in a directory."""
+    digest = hash_path(path, algo=algo)
+    typer.echo(digest)
+
+
+@app.command()
+def replace(root: str, needle: str, repl: str, ext: str = ".txt"):
+    """Find/replace recursively under root for files with given extension."""
+    n = find_and_replace(root, needle, repl, ext)
+    typer.echo(f"Updated {n} file(s).")
+
+
+if __name__ == "__main__":
+    app()
