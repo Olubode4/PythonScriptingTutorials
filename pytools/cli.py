@@ -1,9 +1,10 @@
 from __future__ import annotations
-import typer
-from .csv_clean import clean_csv
-from .hash_file import hash_path
-from .find_replace import find_and_replace
 
+import typer
+
+from .csv_clean import clean_csv
+from .find_replace import find_and_replace
+from .hash_file import hash_path
 
 app = typer.Typer(help="Tiny, typed utilities")
 

@@ -70,9 +70,9 @@ Keep each command 30–60 lines. The point is polish, not size.
    
     Lint & format
    
-   `uv run ruff check .`
+   `uv run ruff check .` or `uv run --active ruff check tests`
 
-   `uv run black --check .`
+   `uv run black --check .` or `uv run --active black --check .`
    
    `uv run mypy --strict pytools`
 

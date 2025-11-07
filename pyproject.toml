@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytools"
+version = "0.1.0"
+description = "Small, typed Python CLI utilities"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "typer>=0.12",
+  "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pytest-cov",
+  "mypy",
+  "ruff",
+  "black",
+  "types-requests",
+]
+
+[project.scripts]
+pytools = "pytools.cli:app"
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E","F","I","UP","B","S","N","W","C90"]
+per-file-ignores = { "tests/**/*" = ["S101"] }
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
