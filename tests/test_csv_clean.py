@@ -11,4 +11,4 @@ def test_csv_clean(tmp_path: Path):
     lines = dst.read_text(encoding="utf-8").splitlines()
     assert lines[0] == "name,age"
     assert "Bob,30" in lines
-    assert "Alice" in "\n".join(lines)  # row dropped for being empty
+    assert "Alice" in "\n".join(lines)  # row dropped
