@@ -11,6 +11,7 @@ class CleanConfig:
 
 
 def normalize_header(h: str) -> str:
+    print("normalize_header:", h)
     return "_".join(h.strip().lower().split())
 
 
